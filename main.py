@@ -20,6 +20,12 @@ SENTENCE = (
 
 
 def main():
+    # The harness requires 1-240 characters; fail loudly rather than
+    # shipping an entry the judge cannot read.
+    if not 1 <= len(SENTENCE) <= 240:
+        raise ValueError(
+            "sentence must be 1-240 characters, got %d" % len(SENTENCE)
+        )
     # The grader sets MAKEFUN_OUTPUT_DIR; fall back to /output.
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
